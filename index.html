@@ -71,28 +71,31 @@ header {
  border-radius:50%;
 }
 nav {
- display:flex;
- gap:7px;
- padding:12px;
- overflow-x:auto;
- background:#101010;
- border-bottom:1px solid var(--line);
- scrollbar-width:none;
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:7px;
+  padding:12px;
+  background:#101010;
+  border-bottom:1px solid #303030;
 }
+
 nav button {
- flex-shrink:0;
- background:#1b1b1b;
- color:#aaa;
- border:1px solid #333;
- border-radius:5px;
- padding:11px 14px;
- font-size:11px;
- font-weight:700;
+  min-width:0;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  background:#1b1b1b;
+  color:#aaa;
+  border:1px solid #333;
+  border-radius:5px;
+  padding:12px 3px;
+  font-size:9px;
+  font-weight:700;
 }
+
 nav button.active {
- color:white;
- background:#401514;
- border-color:var(--red);
+  color:white;
+  background:#401514;
+  border-color:#e53935;
 }
 main {padding:16px}
 .panel {display:none}
