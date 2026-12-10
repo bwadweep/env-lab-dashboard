@@ -4,128 +4,209 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<meta name="theme-color" content="#080d16">
-<title>ENV LAB</title>
+<meta name="theme-color" content="#090909">
+<title>ENV LAB | Cybersecurity Console</title>
 
 <style>
 :root {
-  --bg:#080d16;
-  --panel:#111b2b;
-  --line:#26364b;
-  --blue:#35a7ff;
-  --green:#21d49a;
-  --text:#edf4ff;
-  --muted:#8798ae;
+ --bg:#090909;
+ --panel:#151515;
+ --panel2:#1d1d1d;
+ --line:#303030;
+ --red:#e53935;
+ --white:#f5f5f5;
+ --muted:#929292;
+ --green:#35c985;
+ --orange:#e5a13b;
 }
 * {box-sizing:border-box}
 body {
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;
+ margin:0;
+ background:var(--bg);
+ color:var(--white);
+ font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;
 }
 header {
-  padding:26px 18px 20px;
-  border-bottom:1px solid var(--line);
+ padding:22px 18px 17px;
+ background:#0d0d0d;
+ border-bottom:1px solid var(--line);
+}
+.brand {
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
 }
 .logo {
-  color:var(--blue);
-  font-size:12px;
-  letter-spacing:4px;
-  font-weight:800;
+ font-size:29px;
+ font-weight:900;
+ letter-spacing:2px;
 }
-h1 {font-size:30px;margin:12px 0 5px}
-.sub {color:var(--muted);font-size:13px}
-.status {
-  display:flex;
-  align-items:center;
-  gap:8px;
-  margin-top:18px;
-  font-size:11px;
-  color:var(--green);
+.logo span {color:var(--red)}
+.subtitle {
+ color:var(--muted);
+ font-size:10px;
+ letter-spacing:2px;
+ margin-top:5px;
+}
+.version {
+ color:var(--red);
+ border:1px solid var(--red);
+ padding:6px 9px;
+ border-radius:4px;
+ font-size:10px;
+ font-weight:800;
+}
+.system {
+ display:flex;
+ align-items:center;
+ gap:8px;
+ margin-top:17px;
+ color:var(--muted);
+ font-size:10px;
+ letter-spacing:1px;
 }
 .dot {
-  width:8px;height:8px;border-radius:50%;
-  background:var(--green);
+ width:8px;height:8px;
+ background:var(--orange);
+ border-radius:50%;
 }
 nav {
-  display:flex;
-  overflow-x:auto;
-  gap:8px;
-  padding:13px 15px;
-  border-bottom:1px solid var(--line);
-  scrollbar-width:none;
+ display:flex;
+ gap:7px;
+ padding:12px;
+ overflow-x:auto;
+ background:#101010;
+ border-bottom:1px solid var(--line);
+ scrollbar-width:none;
 }
 nav button {
-  white-space:nowrap;
-  border:1px solid var(--line);
-  background:var(--panel);
-  color:var(--text);
-  padding:12px 15px;
-  border-radius:9px;
-  font-size:12px;
+ flex-shrink:0;
+ background:#1b1b1b;
+ color:#aaa;
+ border:1px solid #333;
+ border-radius:5px;
+ padding:11px 14px;
+ font-size:11px;
+ font-weight:700;
 }
 nav button.active {
-  background:#143451;
-  border-color:var(--blue);
+ color:white;
+ background:#401514;
+ border-color:var(--red);
 }
-main {padding:17px}
-.section-title {
-  font-size:12px;
-  color:var(--muted);
-  letter-spacing:1.5px;
-  margin:12px 0 14px;
+main {padding:16px}
+.panel {display:none}
+.panel.active {display:block}
+.heading {
+ font-size:11px;
+ font-weight:800;
+ color:var(--red);
+ letter-spacing:2px;
+ margin:7px 0 13px;
 }
 .grid {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:11px;
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:10px;
 }
 .card {
-  background:var(--panel);
-  border:1px solid var(--line);
-  border-radius:14px;
-  padding:16px;
-  min-width:0;
+ background:var(--panel);
+ border:1px solid var(--line);
+ border-radius:7px;
+ padding:14px;
+ min-width:0;
+ margin-bottom:11px;
 }
-.card h3 {font-size:14px;margin:12px 0 7px}
-.icon {font-size:23px}
-.value {font-size:20px;font-weight:700;color:var(--blue)}
-.small {font-size:11px;color:var(--muted);margin-top:5px}
-.panel {display:none;margin-top:18px}
-.panel.active {display:block}
-.action {
-  background:#147fc8;
-  color:white;
-  border:0;
-  border-radius:9px;
-  padding:13px;
-  font-weight:700;
-  width:100%;
-  margin-top:12px;
+.card-title {
+ font-size:12px;
+ color:#ccc;
+ font-weight:700;
 }
-.item {
-  padding:14px 0;
-  border-bottom:1px solid var(--line);
-  font-size:13px;
+.big {
+ font-size:21px;
+ font-weight:900;
+ margin:11px 0 5px;
 }
-.item span {
-  color:var(--muted);
-  display:block;
-  margin-top:5px;
-  font-size:11px;
+.red {color:var(--red)}
+.green {color:var(--green)}
+.muted {color:var(--muted)}
+.small {font-size:10px;color:var(--muted)}
+.section {margin-top:22px}
+.row {
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:8px;
 }
 .tag {
-  display:inline-block;
-  color:var(--green);
-  font-size:10px;
-  margin-top:8px;
+ font-size:9px;
+ padding:5px 7px;
+ border-radius:3px;
+ background:#351514;
+ color:#ff7773;
 }
+.line {
+ height:1px;
+ background:var(--line);
+ margin:12px 0;
+}
+button.action {
+ width:100%;
+ padding:13px;
+ border:1px solid #a32d2a;
+ border-radius:5px;
+ background:#641b19;
+ color:white;
+ font-size:11px;
+ font-weight:800;
+ margin-top:10px;
+}
+button.secondary {
+ background:#202020;
+ border:1px solid #444;
+}
+.metric {
+ display:flex;
+ justify-content:space-between;
+ padding:12px 0;
+ border-bottom:1px solid #292929;
+ font-size:11px;
+}
+.metric span:last-child {color:var(--muted)}
+.chart {
+ width:100%;
+ height:auto;
+ display:block;
+}
+.menuitem {
+ background:var(--panel);
+ border:1px solid var(--line);
+ padding:14px;
+ margin-bottom:8px;
+ border-radius:5px;
+ font-size:12px;
+}
+.menuitem strong {color:white}
+.menuitem small {
+ display:block;
+ color:var(--muted);
+ margin-top:5px;
+ font-size:10px;
+}
+.log {
+ border-bottom:1px solid #292929;
+ padding:10px 0;
+ font-size:10px;
+ color:#bbb;
+ overflow-wrap:anywhere;
+}
+.log time {color:var(--red);margin-right:7px}
 footer {
-  padding:25px 17px;
-  color:var(--muted);
-  font-size:10px;
-  text-align:center;
+ text-align:center;
+ padding:25px 10px;
+ color:#666;
+ font-size:9px;
+ letter-spacing:1px;
 }
 </style>
 </head>
@@ -133,199 +214,265 @@ footer {
 <body>
 
 <header>
-  <div class="logo">ENV / MOBILE LAB</div>
-  <h1>ENV LAB</h1>
-  <div class="sub">Portable Cybersecurity Environment</div>
-  <div class="status">
-    <div class="dot"></div>
-    DASHBOARD ONLINE · HARDWARE NOT CONNECTED
+ <div class="brand">
+  <div>
+   <div class="logo">ENV <span>LAB</span></div>
+   <div class="subtitle">CYBERSECURITY COMMAND CENTER</div>
   </div>
+  <div class="version">BUILD 0.3</div>
+ </div>
+ <div class="system">
+  <div class="dot"></div>
+  SYSTEM ONLINE · HARDWARE DISCONNECTED
+ </div>
 </header>
 
 <nav>
-  <button class="active" onclick="showTab('overview',this)">Overview</button>
-  <button onclick="showTab('wifi',this)">WiFi</button>
-  <button onclick="showTab('ble',this)">Bluetooth</button>
-  <button onclick="showTab('security',this)">Security</button>
-  <button onclick="showTab('devices',this)">Devices</button>
-  <button onclick="showTab('logs',this)">Logs</button>
+ <button class="active" onclick="tab('overview',this)">OVERVIEW</button>
+ <button onclick="tab('wifi',this)">WIFI</button>
+ <button onclick="tab('bluetooth',this)">BLE</button>
+ <button onclick="tab('network',this)">NETWORK</button>
+ <button onclick="tab('security',this)">SECURITY</button>
+ <button onclick="tab('hardware',this)">HARDWARE</button>
+ <button onclick="tab('monitor',this)">MONITOR</button>
+ <button onclick="tab('logs',this)">LOGS</button>
 </nav>
 
 <main>
 
 <section id="overview" class="panel active">
-  <div class="section-title">SYSTEM OVERVIEW</div>
+ <div class="heading">01 / SYSTEM OVERVIEW</div>
 
-  <div class="grid">
-    <div class="card">
-      <div class="icon">◉</div>
-      <h3>WiFi Networks</h3>
-      <div class="value">--</div>
-      <div class="small">Waiting for scanner</div>
-    </div>
-
-    <div class="card">
-      <div class="icon">ᛒ</div>
-      <h3>BLE Devices</h3>
-      <div class="value">--</div>
-      <div class="small">Waiting for scanner</div>
-    </div>
-
-    <div class="card">
-      <div class="icon">⌁</div>
-      <h3>Hardware</h3>
-      <div class="value">OFFLINE</div>
-      <div class="small">Arduino Uno R4 WiFi</div>
-    </div>
-
-    <div class="card">
-      <div class="icon">▤</div>
-      <h3>System Logs</h3>
-      <div class="value" id="logcount">0</div>
-      <div class="small">Local session</div>
-    </div>
-  </div>
-
-  <div class="section-title">PROJECT STATUS</div>
-
+ <div class="grid">
   <div class="card">
-    <h3>ENV LAB Security Environment</h3>
-    <p class="small">
-      Mobile dashboard initialized.
-      Hardware integration pending.
-    </p>
-    <span class="tag">BUILD 0.2 · DEVELOPMENT</span>
+   <div class="card-title">WIFI SCANNER</div>
+   <div class="big red">OFFLINE</div>
+   <div class="small">Waiting for hardware</div>
   </div>
+  <div class="card">
+   <div class="card-title">BLE SCANNER</div>
+   <div class="big red">OFFLINE</div>
+   <div class="small">Waiting for hardware</div>
+  </div>
+  <div class="card">
+   <div class="card-title">ARDUINO</div>
+   <div class="big red">OFFLINE</div>
+   <div class="small">Uno R4 WiFi</div>
+  </div>
+  <div class="card">
+   <div class="card-title">EVENT LOGS</div>
+   <div class="big" id="logcount">0</div>
+   <div class="small">Current session</div>
+  </div>
+ </div>
+
+ <div class="section">
+  <div class="heading">02 / SIGNAL MONITOR</div>
+  <div class="card">
+   <div class="row">
+    <div class="card-title">WIRELESS SIGNAL</div>
+    <span class="tag">DEMO DATA</span>
+   </div>
+   <svg class="chart" viewBox="0 0 320 125">
+    <g stroke="#383838" stroke-width="1">
+     <path d="M0 20H320 M0 50H320 M0 80H320 M0 110H320"/>
+    </g>
+    <path d="M0 90 L30 70 L60 83 L90 43 L120 58 L150 30 L180 53 L210 39 L240 67 L270 35 L320 48"
+     fill="none" stroke="#e53935" stroke-width="2.5"/>
+   </svg>
+   <div class="small">Illustrative signal profile · No live readings</div>
+  </div>
+ </div>
+
+ <div class="section">
+  <div class="heading">03 / QUICK ACCESS</div>
+  <div class="menuitem" onclick="tab('wifi',document.querySelectorAll('nav button')[1])">
+   <strong>WIFI INTELLIGENCE →</strong>
+   <small>Wireless network analysis</small>
+  </div>
+  <div class="menuitem" onclick="tab('bluetooth',document.querySelectorAll('nav button')[2])">
+   <strong>BLUETOOTH INTELLIGENCE →</strong>
+   <small>BLE device discovery</small>
+  </div>
+  <div class="menuitem" onclick="tab('security',document.querySelectorAll('nav button')[4])">
+   <strong>SECURITY DIAGNOSTICS →</strong>
+   <small>Network security assessment</small>
+  </div>
+ </div>
 </section>
 
 <section id="wifi" class="panel">
-  <div class="section-title">WIFI INTELLIGENCE</div>
-
-  <div class="card">
-    <h3>Wireless Network Analysis</h3>
-    <p class="small">Scanner status: Not connected.</p>
-    <button class="action"
-      onclick="addLog('WiFi interface test requested')">
-      Test interface
-    </button>
+ <div class="heading">02 / WIFI INTELLIGENCE</div>
+ <div class="card">
+  <div class="row">
+   <div class="card-title">WIRELESS SCANNER</div>
+   <span class="tag">NOT CONNECTED</span>
   </div>
-
-  <div class="item">SSID<span>Waiting for data</span></div>
-  <div class="item">BSSID<span>Waiting for data</span></div>
-  <div class="item">Channel<span>Waiting for data</span></div>
-  <div class="item">Signal strength<span>Waiting for data</span></div>
-  <div class="item">Encryption<span>Waiting for data</span></div>
+  <div class="metric"><span>SSID</span><span>---</span></div>
+  <div class="metric"><span>BSSID</span><span>---</span></div>
+  <div class="metric"><span>CHANNEL</span><span>---</span></div>
+  <div class="metric"><span>RSSI</span><span>---</span></div>
+  <div class="metric"><span>ENCRYPTION</span><span>---</span></div>
+  <button class="action" onclick="log('WiFi interface test requested')">TEST INTERFACE</button>
+ </div>
+ <div class="card">
+  <div class="card-title">CHANNEL ANALYSIS</div>
+  <svg class="chart" viewBox="0 0 300 110">
+   <g fill="#e53935">
+    <rect x="15" y="58" width="22" height="45"/>
+    <rect x="55" y="30" width="22" height="73"/>
+    <rect x="95" y="48" width="22" height="55"/>
+    <rect x="135" y="20" width="22" height="83"/>
+    <rect x="175" y="65" width="22" height="38"/>
+    <rect x="215" y="42" width="22" height="61"/>
+    <rect x="255" y="72" width="22" height="31"/>
+   </g>
+  </svg>
+  <div class="small">Illustrative channel chart – demo data only</div>
+ </div>
 </section>
 
-<section id="ble" class="panel">
-  <div class="section-title">BLUETOOTH INTELLIGENCE</div>
+<section id="bluetooth" class="panel">
+ <div class="heading">03 / BLUETOOTH INTELLIGENCE</div>
+ <div class="card">
+  <div class="card-title">BLE DEVICE DISCOVERY</div>
+  <div class="metric"><span>STATUS</span><span>OFFLINE</span></div>
+  <div class="metric"><span>DEVICES FOUND</span><span>---</span></div>
+  <div class="metric"><span>RSSI</span><span>---</span></div>
+  <div class="metric"><span>ADVERTISING DATA</span><span>---</span></div>
+  <button class="action" onclick="log('BLE interface test requested')">TEST INTERFACE</button>
+ </div>
+ <div class="card">
+  <div class="card-title">BLE ANALYSIS</div>
+  <p class="small">BLE advertising and device discovery will be integrated after firmware installation.</p>
+ </div>
+</section>
 
-  <div class="card">
-    <h3>BLE Device Discovery</h3>
-    <p class="small">BLE scanner status: Not connected.</p>
-    <button class="action"
-      onclick="addLog('BLE interface test requested')">
-      Test interface
-    </button>
-  </div>
-
-  <div class="item">Device name<span>Waiting for data</span></div>
-  <div class="item">Signal RSSI<span>Waiting for data</span></div>
-  <div class="item">Services<span>Waiting for data</span></div>
+<section id="network" class="panel">
+ <div class="heading">04 / NETWORK DIAGNOSTICS</div>
+ <div class="card">
+  <div class="card-title">NETWORK INVENTORY</div>
+  <div class="metric"><span>GATEWAY</span><span>---</span></div>
+  <div class="metric"><span>LOCAL IP</span><span>---</span></div>
+  <div class="metric"><span>DNS</span><span>---</span></div>
+  <div class="metric"><span>CONNECTION</span><span>NOT TESTED</span></div>
+  <button class="action" onclick="log('Network diagnostics requested')">TEST INTERFACE</button>
+ </div>
 </section>
 
 <section id="security" class="panel">
-  <div class="section-title">SECURITY DIAGNOSTICS</div>
-
-  <div class="item">
-    Network inventory
-    <span>Not yet configured</span>
-  </div>
-  <div class="item">
-    Encryption checks
-    <span>Not yet configured</span>
-  </div>
-  <div class="item">
-    Device security
-    <span>Not yet configured</span>
-  </div>
-  <div class="item">
-    Security audit
-    <span>Not yet configured</span>
-  </div>
+ <div class="heading">05 / SECURITY DIAGNOSTICS</div>
+ <div class="menuitem">
+  <strong>NETWORK INVENTORY</strong>
+  <small>Identify and document authorized network devices.</small>
+ </div>
+ <div class="menuitem">
+  <strong>ENCRYPTION AUDIT</strong>
+  <small>Review security settings of your own wireless network.</small>
+ </div>
+ <div class="menuitem">
+  <strong>DEVICE ASSESSMENT</strong>
+  <small>Document known devices and their security status.</small>
+ </div>
+ <div class="menuitem">
+  <strong>CONFIGURATION REVIEW</strong>
+  <small>Review router and network security configuration.</small>
+ </div>
 </section>
 
-<section id="devices" class="panel">
-  <div class="section-title">HARDWARE INVENTORY</div>
-
-  <div class="card">
-    <h3>Arduino Uno R4 WiFi</h3>
-    <span class="tag">REGISTERED · NOT CONNECTED</span>
-    <p class="small">Renesas RA4M1 + ESP32-S3</p>
+<section id="hardware" class="panel">
+ <div class="heading">06 / HARDWARE INVENTORY</div>
+ <div class="card">
+  <div class="row">
+   <strong>ARDUINO UNO R4 WIFI</strong>
+   <span class="tag">REGISTERED</span>
   </div>
+  <div class="metric"><span>MAIN MCU</span><span>RA4M1</span></div>
+  <div class="metric"><span>WIRELESS MCU</span><span>ESP32-S3</span></div>
+  <div class="metric"><span>CONNECTION</span><span>OFFLINE</span></div>
+ </div>
+ <div class="card">
+  <strong>IDEASPARK MODULE</strong>
+  <div class="metric"><span>CHIP MODEL</span><span>UNVERIFIED</span></div>
+  <div class="metric"><span>CONNECTION</span><span>NOT CONNECTED</span></div>
+ </div>
+</section>
 
-  <div class="card" style="margin-top:12px">
-    <h3>IdeaSpark ESP Module</h3>
-    <span class="tag">IDENTIFICATION PENDING</span>
-    <p class="small">Exact model and pinout not yet verified.</p>
-  </div>
+<section id="monitor" class="panel">
+ <div class="heading">07 / SYSTEM MONITOR</div>
+ <div class="card">
+  <div class="card-title">SYSTEM STATUS</div>
+  <div class="metric"><span>WEB INTERFACE</span><span class="green">ONLINE</span></div>
+  <div class="metric"><span>HARDWARE</span><span class="red">OFFLINE</span></div>
+  <div class="metric"><span>WIFI SCANNER</span><span class="red">OFFLINE</span></div>
+  <div class="metric"><span>BLE SCANNER</span><span class="red">OFFLINE</span></div>
+  <div class="metric"><span>BUILD</span><span>0.3</span></div>
+ </div>
+ <div class="card">
+  <div class="card-title">ACTIVITY</div>
+  <svg class="chart" viewBox="0 0 300 100">
+   <path d="M0 75 L40 75 L60 40 L90 75 L130 75 L150 25 L180 75 L220 75 L250 48 L280 75 L300 75"
+    fill="none" stroke="#e53935" stroke-width="2"/>
+   <path d="M0 90H300" stroke="#444"/>
+  </svg>
+  <div class="small">Illustrative activity graph</div>
+ </div>
 </section>
 
 <section id="logs" class="panel">
-  <div class="section-title">SYSTEM EVENT LOG</div>
-
-  <div class="card">
-    <div id="logs">ENV LAB INITIALIZED</div>
-    <button class="action" onclick="clearLogs()">
-      Clear logs
-    </button>
+ <div class="heading">08 / EVENT LOGS</div>
+ <div class="card">
+  <div class="row">
+   <strong>SYSTEM EVENTS</strong>
+   <span class="tag">LOCAL SESSION</span>
   </div>
+  <div id="logs">
+   <div class="log">ENV LAB BUILD 0.3 INITIALIZED</div>
+  </div>
+  <button class="action secondary" onclick="clearLogs()">CLEAR SESSION LOGS</button>
+ </div>
 </section>
 
 </main>
 
 <footer>
-  ENV LAB · MOBILE CYBERSECURITY ENVIRONMENT<br>
-  DEVELOPMENT BUILD 0.2<br>
-  AUTHORIZED SECURITY RESEARCH ONLY
+ ENV LAB · CYBERSECURITY COMMAND CENTER<br>
+ BUILD 0.3 · AUTHORIZED SECURITY RESEARCH
 </footer>
 
 <script>
-let count=0;
+function tab(id,button) {
+ document.querySelectorAll('.panel')
+  .forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
 
-function showTab(id,button) {
-  document.querySelectorAll('.panel')
-    .forEach(p=>p.classList.remove('active'));
+ document.querySelectorAll('nav button')
+  .forEach(b=>b.classList.remove('active'));
 
-  document.getElementById(id).classList.add('active');
-
-  document.querySelectorAll('nav button')
-    .forEach(b=>b.classList.remove('active'));
-
-  button.classList.add('active');
+ if(button) button.classList.add('active');
 }
 
-function addLog(message) {
-  count++;
+let count=0;
 
-  const time=new Date().toLocaleTimeString();
+function log(message) {
+ count++;
+ const entry=document.createElement('div');
+ entry.className='log';
 
-  const entry=document.createElement('div');
-  entry.className='item';
-  entry.textContent=time+' — '+message;
+ const time=document.createElement('time');
+ time.textContent=new Date().toLocaleTimeString();
 
-  document.getElementById('logs').appendChild(entry);
+ entry.appendChild(time);
+ entry.appendChild(document.createTextNode(message));
 
-  document.getElementById('logcount').textContent=count;
+ document.getElementById('logs').appendChild(entry);
+ document.getElementById('logcount').textContent=count;
 }
 
 function clearLogs() {
-  count=0;
-
-  document.getElementById('logs').textContent=
-    'ENV LAB LOGS CLEARED';
-
-  document.getElementById('logcount').textContent='0';
+ count=0;
+ document.getElementById('logs').textContent='SESSION LOGS CLEARED';
+ document.getElementById('logcount').textContent='0';
 }
 </script>
 
